@@ -4,7 +4,7 @@ Reusable agent skills for [Atto Studio](https://github.com/atto-studio), a nativ
 
 ## Status
 
-> Status: local hardened scaffold for declarative, untrusted agent skill packages, with manifest validation, permission intersection and the `atto-skills` CLI. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: local hardened scaffold for declarative, untrusted agent skill packages, with manifest validation, permission intersection and the `atto-skills` CLI. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 ## Implementation status
 
@@ -46,14 +46,14 @@ cargo run --bin atto-skills -- validate fixtures/skills/atto-audit
 | Tests: `cargo test --all-targets --all-features` | VERIFIED (8 passed, 0 failed); 1 additional doc test passed separately via `cargo test --doc` |
 | `attoc --check fixtures/skills/atto-audit/scripts/audit.atto` | VERIFIED (passed) |
 | `cargo test --doc` | VERIFIED (1 passed) |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
-| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699917968 passed for revision `f6e139c73ec18c0ac1e00bff2e952f0a7f6d976e`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
 - Skills are data-only: this crate does not execute skill workflows or tool calls and does not fetch skills from a remote registry.
 - No signing, version resolution across installed skills or UI is implemented.
-- Linux/Windows execution and remote GitHub Actions CI are NOT_EXECUTED.
+- Linux CI passed on GitHub Actions; Windows execution is NOT_EXECUTED.
 
 
 ## Scope and ownership
