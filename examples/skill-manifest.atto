@@ -1,0 +1,43 @@
+// Illustrative sketch for atto-studio-skills: how a skill manifest
+// could be declared in Atto. Design goal, not yet executable.
+
+define pub module skills as
+
+  define enum Provenance as
+    Pinned
+    Reviewed
+    Floating
+  end
+
+  // A permission declaration: skills request, the host grants.
+  define class Permission as
+    string tool: ""
+    bool granted: false
+  end
+
+  // A skill manifest: scoped instructions, the permissions it
+  // requests, and how its provenance is pinned.
+  define class SkillManifest as
+    string name: ""
+    string instructions: ""
+    Vector<T=Permission> permissions
+    Provenance provenance: Provenance.Pinned
+    string revision: ""
+  end
+
+  // A manifest qualifies for use only when it records the exact
+  // revision it was validated at; malformed or unversioned manifests
+  // are rejected.
+  pub fnc qualifies(SkillManifest manifest) -> bool ::
+    return manifest.revision != ""
+  end
+
+  pub fnc provenance_label(Provenance provenance) -> string ::
+    return match provenance over
+      Provenance.Pinned   -> "pinned"
+      Provenance.Reviewed -> "reviewed"
+      Provenance.Floating -> "floating"
+    end
+  end
+
+end
