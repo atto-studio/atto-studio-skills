@@ -1,0 +1,5 @@
+use namespace audit;
+
+pub fnc main(): int {
+  return 0;
+}

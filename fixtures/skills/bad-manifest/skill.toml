@@ -1,0 +1,11 @@
+schema_version = 1
+id = "bad-manifest"
+name = "Bad Manifest"
+description = "Fixture with an unknown field."
+version = "1.0.0"
+instructions = "INSTRUCTIONS.md"
+unknown_field = true
+
+[provenance]
+source = "https://github.com/atto-studio/atto-studio-skills"
+revision = "0123456789abcdef0123456789abcdef01234567"

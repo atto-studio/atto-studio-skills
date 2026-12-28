@@ -1,9 +1,26 @@
 [package]
-name = "atto-studio-skills-contract"
+name = "atto-studio-skills"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.78"
 publish = false
-description = "README contract tests for atto-studio-skills."
+license = "MIT"
+default-run = "atto-skills"
 
-[workspace]
-resolver = "2"
+[[bin]]
+name = "atto-skills"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+sha2 = "0.10"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = "deny"

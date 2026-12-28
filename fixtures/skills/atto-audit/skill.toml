@@ -1,0 +1,23 @@
+schema_version = 1
+id = "atto-audit"
+name = "Atto Audit"
+description = "Run the bundled Atto language audit example without granting undeclared capabilities."
+version = "1.0.0"
+instructions = "INSTRUCTIONS.md"
+references = ["scripts/audit.atto"]
+
+[provenance]
+source = "https://github.com/atto-studio/atto-studio-skills"
+revision = "0123456789abcdef0123456789abcdef01234567"
+
+[[permissions]]
+kind = "fs.read"
+target = "workspace/**"
+
+[[permissions]]
+kind = "exec"
+target = "atto"
+
+[[permissions]]
+kind = "tool"
+target = "atto.audit"
